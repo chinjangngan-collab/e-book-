@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เส้นทางการท่องเที่ยว สิ่งแวดล้อมธรรมชาติและสิ่งแวดล้อมศิลปกรรม | ชุมชนหินลูกเดียว-ปูดำ จังหวัดภูเก็ต</title>
+<meta name="description" content="E-Book เส้นทางการท่องเที่ยว สิ่งแวดล้อมธรรมชาติและสิ่งแวดล้อมศิลปกรรม ในพื้นที่ชุมชนหินลูกเดียว-ปูดำ จังหวัดภูเก็ต">
+<meta property="og:title" content="เส้นทางการท่องเที่ยว ชุมชนหินลูกเดียว-ปูดำ จังหวัดภูเก็ต">
+<meta property="og:description" content="E-Book สิ่งแวดล้อมธรรมชาติและสิ่งแวดล้อมศิลปกรรม">
+<meta property="og:image" content="pages/1.jpg">
+<meta name="theme-color" content="#cfe4f6">
+<link rel="icon" href="thumbs/1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="pages/1.jpg">
+<style>
+  :root{
+    --ink:#12355b;
+    --ink-soft:#4a6a8c;
+    --accent:#f0a83a;
+    --glass:rgba(255,255,255,.72);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:'Prompt',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 35%, #ffffff 0%, rgba(255,255,255,0) 70%),
+      linear-gradient(180deg,#e6f2fc 0%,#cfe4f6 55%,#9fc6ea 100%);
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+    -webkit-user-select:none;user-select:none;
+  }
+  button{font-family:inherit;color:inherit}
+  #app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    flex:0 0 auto;display:flex;align-items:center;gap:12px;
+    padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top));
+  }
+  .brand-icon{
+    width:40px;height:40px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,#1f5a96,#12355b);
+    display:grid;place-items:center;color:#fff;
+    box-shadow:0 6px 16px rgba(18,53,91,.25);
+  }
+  .brand-text{min-width:0;line-height:1.25}
+  .brand-text h1{margin:0;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text p{margin:0;font-size:12.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- Stage / Canvas Book ---------- */
+  #stage{
+    flex:1 1 auto;position:relative;display:flex;align-items:center;justify-content:center;
+    min-height:0;touch-action:none;
+  }
+  #bookCanvas{display:block;cursor:pointer;touch-action:none}
+  #bookCanvas.grabbing{cursor:grabbing}
+
+  /* side nav arrows */
+  .nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+    background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 6px 20px rgba(18,53,91,.18);display:grid;place-items:center;
+    transition:transform .2s,opacity .2s,background .2s;z-index:5
+  }
+  .nav:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
+  .nav:disabled{opacity:0;pointer-events:none}
+  .nav.prev{left:18px}.nav.next{right:18px}
+  .single .nav{display:none}
+
+  /* hint */
+  #hint{
+    position:absolute;left:50%;bottom:14px;transform:translateX(-50%);
+    background:rgba(18,53,91,.85);color:#fff;font-size:13px;padding:8px 16px;border-radius:999px;
+    pointer-events:none;transition:opacity .6s;white-space:nowrap;z-index:6
+  }
+  #hint.hide{opacity:0}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    flex:0 0 auto;margin:0 auto 14px;margin-bottom:max(14px,env(safe-area-inset-bottom));
+    display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:18px;
+    background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:0 10px 30px rgba(18,53,91,.16);max-width:calc(100% - 20px);z-index:8
+  }
+  .tb-btn{
+    width:40px;height:40px;border:0;border-radius:12px;background:transparent;cursor:pointer;
+    display:grid;place-items:center;transition:background .2s,opacity .2s;flex:0 0 auto
+  }
+  .tb-btn:hover{background:rgba(18,53,91,.08)}
+  .tb-btn:disabled{opacity:.3;cursor:default;background:transparent}
+  .tb-btn.on{background:rgba(18,53,91,.1)}
+  .tb-sep{width:1px;height:24px;background:rgba(18,53,91,.15);margin:0 4px;flex:0 0 auto}
+  .pageinfo{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500;padding:0 4px;flex:0 0 auto}
+  #pageInput{
+    width:58px;height:32px;border:1px solid rgba(18,53,91,.18);border-radius:9px;text-align:center;
+    font:inherit;color:inherit;background:#fff;outline:none
+  }
+  #pageInput:focus{border-color:#1f5a96;box-shadow:0 0 0 3px rgba(31,90,150,.15)}
+  .pageinfo span{color:var(--ink-soft);white-space:nowrap}
+  #slider{width:180px;accent-color:#1f5a96;margin:0 6px;cursor:pointer}
+  svg{display:block}
+
+  /* ---------- Overlays ---------- */
+  .overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .overlay.open{opacity:1;visibility:visible}
+  #thumbs{background:rgba(232,242,252,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .ov-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;padding-top:max(14px,env(safe-area-inset-top))}
+  .ov-head h2{margin:0;font-size:18px;font-weight:600}
+  .thumb-grid{
+    flex:1;overflow:auto;padding:6px 20px 30px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:18px;align-content:start
+  }
+  .thumb{border:0;padding:0;background:none;cursor:pointer;text-align:center;font-size:13px;color:var(--ink-soft)}
+  .thumb img{width:100%;aspect-ratio:1700/2200;display:block;border-radius:6px;background:#fff;
+    box-shadow:0 4px 14px rgba(18,53,91,.15);transition:transform .2s,box-shadow .2s;outline:3px solid transparent;outline-offset:2px}
+  .thumb:hover img{transform:translateY(-3px);box-shadow:0 10px 22px rgba(18,53,91,.22)}
+  .thumb.active img{outline-color:var(--accent)}
+  .thumb.active{color:var(--ink);font-weight:600}
+  .thumb span{display:block;margin-top:6px}
+
+  #zoom{background:rgba(10,25,45,.92)}
+  #zoom .ov-head{color:#fff}
+  .zoom-ctrl{display:flex;align-items:center;gap:6px}
+  #zoom .tb-btn{color:#fff}
+  #zoom .tb-btn:hover{background:rgba(255,255,255,.12)}
+  #zoomLevel{min-width:52px;text-align:center;font-size:14px}
+  #zoomScroll{flex:1;overflow:auto;display:flex;cursor:grab;touch-action:pan-x pan-y pinch-zoom}
+  #zoomScroll.dragging{cursor:grabbing}
+  #zoomInner{margin:auto;display:flex;gap:4px;padding:10px 16px 24px}
+  #zoomInner img{display:block;height:auto;box-shadow:0 10px 40px rgba(0,0,0,.5);-webkit-user-drag:none;background:#fff}
+
+  /* loader */
+  #loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#e6f2fc;transition:opacity .5s,visibility .5s}
+  #loader.done{opacity:0;visibility:hidden}
+  .ld{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:14px;color:var(--ink-soft)}
+  .ld i{width:44px;height:44px;border-radius:50%;border:4px solid rgba(18,53,91,.15);border-top-color:#1f5a96;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  @media (max-width:720px){
+    .topbar{padding:8px 14px}
+    .brand-text p{display:none}
+    .brand-text h1{font-size:15px}
+    .brand-icon{width:34px;height:34px;border-radius:10px}
+    #slider,.hide-sm,.tb-sep.hide-sm{display:none}
+    .toolbar{gap:2px;padding:5px 6px;border-radius:15px}
+    .tb-btn{width:34px;height:34px;border-radius:10px}
+    .tb-sep{margin:0 2px}
+    .pageinfo{font-size:13px;padding:0 2px}
+    #pageInput{width:44px;height:30px;font-size:13px}
+    .thumb-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:12px;padding:6px 14px 24px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+    </div>
+    <div class="brand-text">
+      <h1>เส้นทางการท่องเที่ยว ชุมชนหินลูกเดียว-ปูดำ</h1>
+      <p>สิ่งแวดล้อมธรรมชาติและสิ่งแวดล้อมศิลปกรรม · จังหวัดภูเก็ต</p>
+    </div>
+  </header>
+
+  <main id="stage">
+    <button class="nav prev" id="navPrev" aria-label="หน้าก่อนหน้า">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <canvas id="bookCanvas" aria-label="หนังสือ E-Book"></canvas>
+    <button class="nav next" id="navNext" aria-label="หน้าถัดไป">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <div id="hint">คลิกหรือลากมุมหน้า เพื่อพลิกหน้าอย่างพลิ้วไหว</div>
+  </main>
+
+  <footer class="toolbar" role="toolbar">
+    <button class="tb-btn hide-sm" id="btnFirst" title="หน้าแรก" aria-label="หน้าแรก">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+    </button>
+    <button class="tb-btn" id="btnPrev" title="หน้าก่อนหน้า" aria-label="หน้าก่อนหน้า">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="pageinfo">
+      <input id="pageInput" type="text" inputmode="numeric" aria-label="ไปยังหน้า" value="1">
+      <span id="pageTotal">/ 24</span>
+    </div>
+    <button class="tb-btn" id="btnNext" title="หน้าถัดไป" aria-label="หน้าถัดไป">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <button class="tb-btn hide-sm" id="btnLast" title="หน้าสุดท้าย" aria-label="หน้าสุดท้าย">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+    </button>
+    <input type="range" id="slider" min="1" max="24" value="1" aria-label="เลื่อนหน้า">
+    <div class="tb-sep"></div>
+    <button class="tb-btn" id="btnThumbs" title="สารบัญภาพทุกหน้า" aria-label="ดูทุกหน้า">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </button>
+    <button class="tb-btn" id="btnZoom" title="ซูมดูรายละเอียด" aria-label="ซูม">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+    </button>
+    <button class="tb-btn on" id="btnSound" title="เสียงพลิกหน้า" aria-label="เปิด/ปิดเสียง">
+      <svg id="icoSound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wave" d="M19 5a10 10 0 0 1 0 14"/><path class="mute" d="m22 9-6 6M16 9l6 6" style="display:none"/></svg>
+    </button>
+    <button class="tb-btn" id="btnFull" title="เต็มจอ" aria-label="เต็มจอ">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </button>
+  </footer>
+</div>
+
+<!-- Thumbnails -->
+<div class="overlay" id="thumbs" aria-hidden="true">
+  <div class="ov-head">
+    <h2>ทุกหน้า</h2>
+    <button class="tb-btn" data-close title="ปิด" aria-label="ปิด">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="thumb-grid" id="thumbGrid"></div>
+</div>
+
+<!-- Zoom -->
+<div class="overlay" id="zoom" aria-hidden="true">
+  <div class="ov-head">
+    <div class="zoom-ctrl">
+      <button class="tb-btn" id="zoomOut" title="ซูมออก" aria-label="ซูมออก"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      <span id="zoomLevel">100%</span>
+      <button class="tb-btn" id="zoomIn" title="ซูมเข้า" aria-label="ซูมเข้า"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <button class="tb-btn" data-close title="ปิด" aria-label="ปิด">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="zoomScroll"><div id="zoomInner"></div></div>
+</div>
+
+<div id="loader"><div class="ld"><i></i>กำลังโหลด E-Book…</div></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ===== Config ===== */
+  const TOTAL = 24;
+  const RATIO = 1700 / 2200;
+  const src   = p => `pages/${p}.jpg`;
+  const thumb = p => `thumbs/${p}.jpg`;
+  const hires = p => `${p}.png`;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== Elements ===== */
+  const $ = id => document.getElementById(id);
+  const app = $('app'), stage = $('stage'), canvas = $('bookCanvas');
+  const ctx = canvas.getContext('2d');
+  const pageInput = $('pageInput'), slider = $('slider');
+  const thumbsOv = $('thumbs'), zoomOv = $('zoom'), zoomInner = $('zoomInner'), zoomScroll = $('zoomScroll');
+
+  /* ===== Layout Metrics ===== */
+  let mode = null;      // 'double' | 'single'
+  let W = 300, H = 388; // single page size in CSS px
+  let BW = 600;         // book width (2W in double, W in single)
+  let PADX = 60, PADY = 56;
+  let DPR = 1;
+
+  /* ===== Book State ===== */
+  let spread = 0;
+  let bookShift = 0;
+  let soundOn = localStorage.getItem('fb-sound') !== '0';
+
+  const maxSpread = () => mode === 'double' ? Math.ceil(TOTAL / 2) : TOTAL - 1;
+  const visiblePages = (s = spread) => {
+    if (mode === 'single') return [s + 1];
+    return [2 * s, 2 * s + 1].filter(p => p >= 1 && p <= TOTAL);
+  };
+  const currentPage = () => visiblePages()[0];
+  const pageToSpread = p => mode === 'double' ? Math.floor(p / 2) : p - 1;
+  const targetShift = (s = spread) => {
+    if (mode !== 'double') return 0;
+    if (s === 0) return -W * 0.5;
+    if (s === maxSpread()) return W * 0.5;
+    return 0;
+  };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ===== Image Loader ===== */
+  const imgCache = new Array(TOTAL + 1);
+  let dirty = true;
+  function getImg(p) {
+    if (p == null || p < 1 || p > TOTAL) return null;
+    if (!imgCache[p]) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => { dirty = true; requestRender(); };
+      img.src = src(p);
+      imgCache[p] = img;
+    }
+    return imgCache[p];
+  }
+  function preloadAround(s = spread) {
+    const pages = mode === 'double'
+      ? [2*s-3, 2*s-2, 2*s-1, 2*s, 2*s+1, 2*s+2, 2*s+3, 2*s+4]
+      : [s-1, s, s+1, s+2, s+3];
+    pages.forEach(p => { if (p >= 1 && p <= TOTAL) getImg(p); });
+  }
+  let bgStarted = false;
+  function loadAllInBackground() {
+    if (bgStarted) return;
+    bgStarted = true;
+    let p = 1;
+    const step = () => {
+      while (p <= TOTAL && imgCache[p]) p++;
+      if (p > TOTAL) return;
+      const img = getImg(p++);
+      const next = () => setTimeout(step, 50);
+      if (img.complete) next();
+      else { img.addEventListener('load', next, { once: true }); img.addEventListener('error', next, { once: true }); }
+    };
+    step();
+  }
+
+  /* ===== Active Curl / Animation State ===== */
+  let curl = null;
+  let peekCorner = null;
+  let rafId = 0;
+
+  function requestRender() {
+    dirty = true;
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  /* ===== 2D Paper Curl Physics & Geometry ===== */
+  function cornerOriginX(dir) {
+    if (mode === 'double') return dir === 1 ? 2 * W : 0;
+    return dir === 1 ? W : -W;
+  }
+
+  function clampCorner(px, py, dir, cy) {
+    const spineX = mode === 'double' ? W : 0;
+    const cx = cornerOriginX(dir);
+    const s1x = spineX, s1y = cy, r1 = W;
+    const s2x = spineX, s2y = H - cy, r2 = Math.hypot(W, H);
+
+    if (dir === 1 && px > cx) px = cx;
+    if (dir === -1 && px < cx) px = cx;
+
+    for (let i = 0; i < 3; i++) {
+      let dx = px - s1x, dy = py - s1y, d = Math.hypot(dx, dy);
+      if (d > r1 && d > 1e-6) { px = s1x + dx * (r1 / d); py = s1y + dy * (r1 / d); }
+      dx = px - s2x; dy = py - s2y; d = Math.hypot(dx, dy);
+      if (d > r2 && d > 1e-6) { px = s2x + dx * (r2 / d); py = s2y + dy * (r2 / d); }
+    }
+    return [px, py];
+  }
+
+  function clipHalfPlane(poly, mx, my, nx, ny, keepPos) {
+    const out = [];
+    const s = keepPos ? 1 : -1;
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      const da = ((a[0] - mx) * nx + (a[1] - my) * ny) * s;
+      const db = ((b[0] - mx) * nx + (b[1] - my) * ny) * s;
+      if (da >= 0) out.push(a);
+      if ((da >= 0) !== (db >= 0)) {
+        const t = da / (da - db);
+        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      }
+    }
+    return out;
+  }
+
+  function polyPath(poly) {
+    ctx.beginPath();
+    ctx.moveTo(poly[0][0], poly[0][1]);
+    for (let i = 1; i < poly.length; i++) ctx.lineTo(poly[i][0], poly[i][1]);
+    ctx.closePath();
+  }
+
+  function drawPageImage(img, x, y, w, h, side) {
+    ctx.fillStyle = '#fafbfd';
+    ctx.fillRect(x, y, w, h);
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.drawImage(img, x, y, w, h);
+    }
+    if (mode === 'double') {
+      const g = side === 'right'
+        ? ctx.createLinearGradient(x, y, x + w * 0.12, y)
+        : ctx.createLinearGradient(x + w, y, x + w * 0.88, y);
+      g.addColorStop(0, 'rgba(0,0,0,0.20)');
+      g.addColorStop(0.28, 'rgba(0,0,0,0.06)');
+      g.addColorStop(0.55, 'rgba(255,255,255,0.08)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, w, h);
+    }
+  }
+
+  function activeBookBounds(s) {
+    if (mode === 'single') return [0, W];
+    const hasL = 2 * s >= 1;
+    const hasR = 2 * s + 1 <= TOTAL;
+    return [hasL ? 0 : W, hasR ? 2 * W : W];
+  }
+
+  function drawBookShadow(x0, x1) {
+    const bw = x1 - x0;
+    if (bw <= 0) return;
+    ctx.save();
+    ctx.fillStyle = '#dde5ee';
+    const padL = x0 === 0 ? 3 : 0;
+    const padR = (x1 === 2 * W || mode === 'single') ? 3 : 0;
+    ctx.fillRect(x0 - padL, 2, bw + padL + padR, H + 1);
+    ctx.fillStyle = '#eef3f8';
+    ctx.fillRect(x0 - padL * 0.5, 1, bw + (padL + padR) * 0.5, H);
+    ctx.shadowColor = 'rgba(16, 48, 86, 0.36)';
+    ctx.shadowBlur = Math.max(24, H * 0.065);
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = Math.max(10, H * 0.025);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(x0, 0, bw, H);
+    ctx.restore();
+  }
+
+  function drawCurlFrame() {
+    const spineX = mode === 'double' ? W : 0;
+    const dir = curl.dir;
+    const cx = curl.cx, cy = curl.cy;
+    const [px, py] = clampCorner(curl.px, curl.py, dir, cy);
+
+    const dx = px - cx, dy = py - cy;
+    const dist = Math.hypot(dx, dy);
+
+    const baseS = curl.fromSpread;
+    const nextS = curl.toSpread;
+
+    if (dist < 1.5) {
+      drawStaticSpread(baseS);
+      return;
+    }
+
+    const mx = (cx + px) * 0.5, my = (cy + py) * 0.5;
+    const nx = dx / dist, ny = dy / dist;
+
+    const leafX = dir === 1 ? spineX : (mode === 'double' ? 0 : -W);
+    const leafPoly = [
+      [leafX, 0],
+      [leafX + W, 0],
+      [leafX + W, H],
+      [leafX, H]
+    ];
+
+    const flatPoly = clipHalfPlane(leafPoly, mx, my, nx, ny, true);
+    const foldPoly = clipHalfPlane(leafPoly, mx, my, nx, ny, false);
+
+    const flapPoly = foldPoly.map(q => {
+      const d = (q[0] - mx) * nx + (q[1] - my) * ny;
+      return [q[0] - 2 * d * nx, q[1] - 2 * d * ny];
+    });
+
+    let staticSideImg = null, staticSide = null, staticX = 0;
+    let underImg = null, underSide = null, underX = 0;
+    let frontImg = null, frontSide = null;
+    let backImg = null, backSide = null;
+
+    if (mode === 'double') {
+      if (dir === 1) {
+        if (2 * baseS >= 1) { staticSideImg = getImg(2 * baseS); staticSide = 'left'; staticX = 0; }
+        if (2 * baseS + 3 <= TOTAL) { underImg = getImg(2 * baseS + 3); underSide = 'right'; underX = W; }
+        frontImg = getImg(2 * baseS + 1); frontSide = 'right';
+        backImg = getImg(2 * baseS + 2); backSide = 'left';
+      } else {
+        if (2 * baseS + 1 <= TOTAL) { staticSideImg = getImg(2 * baseS + 1); staticSide = 'right'; staticX = W; }
+        if (2 * baseS - 2 >= 1) { underImg = getImg(2 * baseS - 2); underSide = 'left'; underX = 0; }
+        frontImg = getImg(2 * baseS); frontSide = 'left';
+        backImg = getImg(2 * baseS - 1); backSide = 'right';
+      }
+    } else {
+      if (dir === 1) {
+        underImg = getImg(nextS + 1); underSide = 'right'; underX = 0;
+        frontImg = getImg(baseS + 1); frontSide = 'right';
+        backImg = null; backSide = 'left';
+      } else {
+        underImg = getImg(baseS + 1); underSide = 'right'; underX = 0;
+        frontImg = null; frontSide = 'left';
+        backImg = getImg(nextS + 1); backSide = 'right';
+      }
+    }
+
+    const progress = clamp(dist / (2 * W), 0, 1);
+    const hasBaseL = mode === 'double' && (dir === 1 ? 2 * baseS >= 1 : 2 * baseS - 2 >= 1);
+    const hasBaseR = mode === 'single' ? true : (dir === 1 ? 2 * baseS + 3 <= TOTAL : 2 * baseS + 1 <= TOTAL);
+    const shadowX0 = mode === 'single' ? 0 : (hasBaseL ? 0 : W);
+    const shadowX1 = mode === 'single' ? W : (hasBaseR ? 2 * W : W);
+    if (shadowX1 > shadowX0) drawBookShadow(shadowX0, shadowX1);
+
+    ctx.save();
+    if (mode === 'single') {
+      // Clip cleanly at the left spine on single-page screens
+      ctx.beginPath();
+      ctx.rect(0, -PADY, W + PADX, H + PADY * 2);
+      ctx.clip();
+    }
+
+    // 1. Static opposite page
+    if (staticSideImg) {
+      drawPageImage(staticSideImg, staticX, 0, W, H, staticSide);
+    }
+
+    // 2. Revealed page underneath
+    if (underImg) {
+      drawPageImage(underImg, underX, 0, W, H, underSide);
+    }
+
+    // 3. Remaining flat portion of the turning front page
+    if (flatPoly.length >= 3 && (mode === 'double' || dir === 1)) {
+      const flatHasBase = mode === 'single' || (dir === 1 ? hasBaseR : hasBaseL);
+      if (!flatHasBase) {
+        // Draw drop shadow strictly under the shrinking flat page when no page sits underneath it
+        ctx.save();
+        ctx.shadowColor = 'rgba(16, 48, 86, 0.36)';
+        ctx.shadowBlur = Math.max(24, H * 0.065);
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = Math.max(10, H * 0.025);
+        polyPath(flatPoly);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.save();
+      polyPath(flatPoly);
+      ctx.clip();
+      if (frontImg) {
+        drawPageImage(frontImg, leafX, 0, W, H, frontSide);
+      } else {
+        ctx.fillStyle = '#f6f4ee';
+        ctx.fillRect(leafX, 0, W, H);
+      }
+      const gBend = ctx.createLinearGradient(mx, my, mx + nx * W * 0.09, my + ny * W * 0.09);
+      gBend.addColorStop(0, 'rgba(10, 25, 45, 0.18)');
+      gBend.addColorStop(1, 'rgba(10, 25, 45, 0)');
+      ctx.fillStyle = gBend;
+      ctx.fillRect(leafX, 0, W, H);
+      ctx.restore();
+    }
+
+    // 4. Lifted flap shadow & back-face image with cylindrical paper highlight
+    if (flapPoly.length >= 3) {
+      let maxD = 0;
+      for (const q of flapPoly) {
+        const d = (q[0] - mx) * nx + (q[1] - my) * ny;
+        if (d > maxD) maxD = d;
+      }
+
+      // Cast drop shadow behind the lifted flap (only clip on single-page left spine)
+      ctx.save();
+      ctx.shadowColor = `rgba(10, 26, 48, ${(0.36 * Math.sin(Math.min(1, progress * 1.35) * Math.PI * 0.85 + 0.25)).toFixed(3)})`;
+      ctx.shadowBlur = Math.max(16, Math.min(W * 0.12, maxD * 0.36));
+      ctx.shadowOffsetX = nx * Math.min(14, maxD * 0.08);
+      ctx.shadowOffsetY = ny * Math.min(12, maxD * 0.08) + 4;
+      polyPath(flapPoly);
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+      ctx.restore();
+
+      // Clip to the un-chopped lifted flap so corners can swing freely above/below the book
+      ctx.save();
+      polyPath(flapPoly);
+      ctx.clip();
+
+      const eux = -1 + 2 * nx * nx, euy = 2 * nx * ny;
+      const evx = -2 * nx * ny,     evy = 1 - 2 * ny * ny;
+      const q0x = mode === 'double'
+        ? (dir === 1 ? 2 * W : W)
+        : (dir === 1 ? W : 0);
+      const d0 = (q0x - mx) * nx + (0 - my) * ny;
+      const ox = q0x - 2 * d0 * nx;
+      const oy = 0 - 2 * d0 * ny;
+
+      ctx.save();
+      ctx.transform(eux, euy, evx, evy, ox, oy);
+      if (backImg) {
+        drawPageImage(backImg, 0, 0, W, H, backSide);
+      } else {
+        const gPaper = ctx.createLinearGradient(0, 0, W, 0);
+        gPaper.addColorStop(0, '#f4f1ea');
+        gPaper.addColorStop(1, '#fcfbf7');
+        ctx.fillStyle = gPaper;
+        ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+
+      // Cylindrical paper-roll specular sheen & fold crease shadow
+      const curlSpan = Math.max(18, Math.min(W * 0.44, maxD * 0.85));
+      const gCurl = ctx.createLinearGradient(mx, my, mx + nx * curlSpan, my + ny * curlSpan);
+      gCurl.addColorStop(0, 'rgba(10, 24, 44, 0.28)');
+      gCurl.addColorStop(0.08, 'rgba(255, 255, 255, 0.42)');
+      gCurl.addColorStop(0.26, 'rgba(255, 255, 255, 0.14)');
+      gCurl.addColorStop(0.58, 'rgba(0, 0, 0, 0.04)');
+      gCurl.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = gCurl;
+      ctx.fillRect(-PADX - W, -PADY, BW + PADX * 2 + W * 2, H + PADY * 2);
+
+      polyPath(flapPoly);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function drawStaticSpread(s) {
+    const [bx0, bx1] = activeBookBounds(s);
+    drawBookShadow(bx0, bx1);
+    if (mode === 'double') {
+      if (2 * s >= 1) drawPageImage(getImg(2 * s), 0, 0, W, H, 'left');
+      if (2 * s + 1 <= TOTAL) drawPageImage(getImg(2 * s + 1), W, 0, W, H, 'right');
+    } else {
+      drawPageImage(getImg(s + 1), 0, 0, W, H, 'right');
+    }
+  }
+
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.setTransform(DPR, 0, 0, DPR, (PADX + bookShift) * DPR, PADY * DPR);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    if (curl) drawCurlFrame();
+    else drawStaticSpread(spread);
+  }
+
+  /* ===== Animation Loop ===== */
+  const ease = t => t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+
+  function tick(now) {
+    rafId = 0;
+
+    if (curl && curl.phase === 'peek' && peekCorner) {
+      curl.px += (peekCorner.tx - curl.px) * 0.2;
+      curl.py += (peekCorner.ty - curl.py) * 0.2;
+      if (Math.hypot(peekCorner.tx - curl.px, peekCorner.ty - curl.py) > 0.4) {
+        dirty = true;
+      } else if (!peekCorner.active) {
+        curl = null;
+        peekCorner = null;
+        dirty = true;
+      }
+    }
+
+    if (curl && curl.phase === 'anim') {
+      const a = curl.anim;
+      const raw = clamp((now - a.startTime) / a.dur, 0, 1);
+      const t = ease(raw);
+
+      curl.px = a.startX + (a.endX - a.startX) * t;
+      curl.py = a.startY + (a.endY - a.startY) * t + Math.sin(Math.PI * raw) * a.arcY;
+      bookShift = a.startShift + (a.endShift - a.startShift) * t;
+      dirty = true;
+
+      if (raw >= 1) {
+        const nextQueue = curl.queue;
+        if (a.commit) spread = curl.toSpread;
+        bookShift = targetShift(spread);
+        curl = null;
+        updateUI();
+        preloadAround();
+
+        if (nextQueue && nextQueue.length > 0) {
+          const nextTarget = nextQueue.shift();
+          startAnimatedFlip(nextTarget, nextQueue, true);
+        }
+      }
+    } else if (!curl) {
+      const ts = targetShift(spread);
+      if (Math.abs(ts - bookShift) > 0.3) {
+        bookShift += (ts - bookShift) * 0.22;
+        dirty = true;
+      } else {
+        bookShift = ts;
+      }
+    }
+
+    if (dirty) {
+      dirty = false;
+      render();
+    }
+
+    if (curl || Math.abs(targetShift(spread) - bookShift) > 0.3) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  /* ===== Navigation ===== */
+  function startAnimatedFlip(toSpread, queue = [], fast = false, fromCornerY = null) {
+    toSpread = clamp(toSpread, 0, maxSpread());
+    if (toSpread === spread) return;
+
+    if (reduceMotion) {
+      spread = toSpread;
+      curl = null;
+      bookShift = targetShift(spread);
+      updateUI();
+      preloadAround();
+      requestRender();
+      return;
+    }
+
+    const dir = toSpread > spread ? 1 : -1;
+    const cy = fromCornerY != null ? fromCornerY : H;
+    const cx = cornerOriginX(dir);
+    const endX = mode === 'double'
+      ? (dir === 1 ? 0 : 2 * W)
+      : (dir === 1 ? -W : W);
+    const endY = cy;
+
+    const lift = (cy >= H * 0.5 ? -1 : 1) * H * (fast ? 0.16 : 0.26);
+
+    const startX = curl && curl.dir === dir && curl.cy === cy ? curl.px : cx - dir * 2;
+    const startY = curl && curl.dir === dir && curl.cy === cy ? curl.py : cy;
+
+    if (mode === 'double') {
+      const s = spread;
+      if (dir === 1) { getImg(2*s+1); getImg(2*s+2); getImg(2*s+3); }
+      else { getImg(2*s); getImg(2*s-1); getImg(2*s-2); }
+    } else {
+      getImg(spread + 1);
+      getImg(toSpread + 1);
+    }
+
+    curl = {
+      dir,
+      fromSpread: spread,
+      toSpread,
+      cx, cy,
+      px: startX, py: startY,
+      phase: 'anim',
+      queue,
+      anim: {
+        startTime: performance.now(),
+        dur: fast ? 290 : (mode === 'single' ? 760 : 920),
+        startX, startY,
+        endX, endY,
+        arcY: lift,
+        startShift: bookShift,
+        endShift: targetShift(toSpread),
+        commit: true
+      }
+    };
+    peekCorner = null;
+    if (!fast) flipSound(queue.length + 1);
+    hideHint();
+    requestRender();
+  }
+
+  function goSpread(target) {
+    target = clamp(target, 0, maxSpread());
+    if (curl && curl.phase === 'anim') {
+      if (curl.anim.commit) spread = curl.toSpread;
+      curl = null;
+      bookShift = targetShift(spread);
+    }
+    if (target === spread) { updateUI(); requestRender(); return; }
+
+    const diff = Math.abs(target - spread);
+    if (diff === 1 || reduceMotion) {
+      startAnimatedFlip(target, [], false);
+      return;
+    }
+
+    const dir = target > spread ? 1 : -1;
+    if (diff <= 3) {
+      const q = [];
+      for (let s = spread + dir; s !== target + dir; s += dir) q.push(s);
+      const first = q.shift();
+      flipSound(diff);
+      startAnimatedFlip(first, q, true);
+    } else {
+      spread = target - dir;
+      bookShift = targetShift(spread);
+      startAnimatedFlip(target, [], false);
+    }
+  }
+
+  const next = (cy = null) => {
+    if (spread >= maxSpread()) return;
+    if (curl && curl.phase === 'anim') return;
+    startAnimatedFlip(spread + 1, [], false, cy);
+  };
+  const prev = (cy = null) => {
+    if (spread <= 0) return;
+    if (curl && curl.phase === 'anim') return;
+    startAnimatedFlip(spread - 1, [], false, cy);
+  };
+  const goPage = p => goSpread(pageToSpread(clamp(p, 1, TOTAL)));
+
+  /* ===== Layout & Sizing ===== */
+  let initialPage = 1;
+  function layout() {
+    const r = stage.getBoundingClientRect();
+    const wide = r.width > 760;
+    const availW = r.width - (wide ? 150 : 20);
+    const availH = r.height - (wide ? 44 : 24);
+    const newMode = (r.width < 640 || availW / availH < 1.05) ? 'single' : 'double';
+
+    let ph, pw;
+    if (newMode === 'double') { ph = Math.min(availH, availW / 2 / RATIO); pw = ph * RATIO; }
+    else { ph = Math.min(availH, availW / RATIO); pw = ph * RATIO; }
+    W = Math.max(180, Math.floor(pw));
+    H = Math.max(230, Math.floor(W / RATIO));
+    BW = newMode === 'double' ? W * 2 : W;
+
+    PADX = Math.max(24, Math.floor((r.width - BW) / 2));
+    PADY = Math.max(16, Math.floor((r.height - H) / 2));
+    const cw = Math.max(BW + 48, Math.floor(r.width));
+    const ch = Math.max(H + 32, Math.floor(r.height));
+
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(cw * DPR);
+    canvas.height = Math.round(ch * DPR);
+    canvas.style.width = cw + 'px';
+    canvas.style.height = ch + 'px';
+
+    if (newMode !== mode) {
+      const p = mode ? currentPage() : initialPage;
+      mode = newMode;
+      app.classList.toggle('single', mode === 'single');
+      app.classList.toggle('double', mode === 'double');
+      curl = null;
+      spread = clamp(pageToSpread(p), 0, maxSpread());
+    }
+    bookShift = targetShift(spread);
+    updateUI();
+    preloadAround();
+    requestRender();
+  }
+
+  /* ===== UI Update ===== */
+  function updateUI() {
+    const ms = maxSpread();
+    const vis = visiblePages();
+    pageInput.value = vis.join('-');
+    slider.value = vis[vis.length - 1] === TOTAL ? TOTAL : vis[0];
+    $('btnPrev').disabled = $('btnFirst').disabled = $('navPrev').disabled = spread === 0;
+    $('btnNext').disabled = $('btnLast').disabled = $('navNext').disabled = spread >= ms;
+    document.querySelectorAll('.thumb').forEach(t => t.classList.toggle('active', vis.includes(+t.dataset.page)));
+    history.replaceState(null, '', '#p=' + vis[0]);
+  }
+
+  /* ===== Pointer Drag, Corner Peel & Swipe ===== */
+  function toBookCoords(e) {
+    const r = canvas.getBoundingClientRect();
+    return [
+      e.clientX - r.left - PADX - bookShift,
+      e.clientY - r.top - PADY
+    ];
+  }
+
+  let drag = null;
+
+  canvas.addEventListener('pointermove', e => {
+    const [bx, by] = toBookCoords(e);
+
+    if (drag) {
+      const moved = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy);
+      if (!drag.dragging && moved > 6) {
+        drag.dragging = true;
+        canvas.classList.add('grabbing');
+        let dir = drag.dir;
+        if (dir === 0) dir = (e.clientX - drag.sx) < 0 ? 1 : -1;
+        if ((dir === 1 && spread >= maxSpread()) || (dir === -1 && spread <= 0)) {
+          drag = null;
+          canvas.classList.remove('grabbing');
+          return;
+        }
+        const cy = drag.cy;
+        const cx = cornerOriginX(dir);
+        if (mode === 'double') {
+          if (dir === 1) { getImg(2*spread+1); getImg(2*spread+2); getImg(2*spread+3); }
+          else { getImg(2*spread); getImg(2*spread-1); getImg(2*spread-2); }
+        } else {
+          getImg(spread + 1);
+          getImg(spread + dir + 1);
+        }
+        curl = {
+          dir,
+          fromSpread: spread,
+          toSpread: spread + dir,
+          cx, cy,
+          px: mode === 'single' && dir === -1 ? (bx - W) : bx,
+          py: by,
+          phase: 'drag',
+          queue: []
+        };
+        peekCorner = null;
+      }
+      if (drag && drag.dragging && curl) {
+        curl.px = mode === 'single' && curl.dir === -1 ? clamp(bx, 0, W) : bx;
+        curl.py = by;
+        drag.vx = e.clientX - drag.lastX;
+        drag.lastX = e.clientX;
+        requestRender();
+      }
+      return;
+    }
+
+    if (e.pointerType !== 'mouse' || (curl && curl.phase === 'anim')) return;
+    const cornerZoneX = Math.min(110, W * 0.34);
+    const cornerZoneY = Math.min(130, H * 0.36);
+    const [x0, x1] = activeBookBounds(spread);
+
+    let hit = null;
+    if (by >= 0 && by <= H) {
+      if (spread < maxSpread() && bx >= x1 - cornerZoneX && bx <= x1 + 12) {
+        if (by <= cornerZoneY) hit = { dir: 1, cy: 0 };
+        else if (by >= H - cornerZoneY) hit = { dir: 1, cy: H };
+      } else if (mode === 'double' && spread > 0 && bx >= x0 - 12 && bx <= x0 + cornerZoneX) {
+        if (by <= cornerZoneY) hit = { dir: -1, cy: 0 };
+        else if (by >= H - cornerZoneY) hit = { dir: -1, cy: H };
+      }
+    }
+
+    if (hit) {
+      const cx = cornerOriginX(hit.dir);
+      const peelDist = Math.min(46, W * 0.14);
+      const tx = cx - hit.dir * peelDist;
+      const ty = hit.cy + (hit.cy === 0 ? 1 : -1) * peelDist * 0.65;
+
+      if (!curl || curl.dir !== hit.dir || curl.cy !== hit.cy) {
+        if (mode === 'double') {
+          if (hit.dir === 1) { getImg(2*spread+1); getImg(2*spread+2); getImg(2*spread+3); }
+          else { getImg(2*spread); getImg(2*spread-1); getImg(2*spread-2); }
+        }
+        curl = {
+          dir: hit.dir,
+          fromSpread: spread,
+          toSpread: spread + hit.dir,
+          cx, cy: hit.cy,
+          px: cx, py: hit.cy,
+          phase: 'peek',
+          queue: []
+        };
+      }
+      peekCorner = { active: true, tx, ty };
+      requestRender();
+    } else if (curl && curl.phase === 'peek') {
+      peekCorner = { active: false, tx: curl.cx, ty: curl.cy };
+      requestRender();
+    }
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    if (!drag && curl && curl.phase === 'peek') {
+      peekCorner = { active: false, tx: curl.cx, ty: curl.cy };
+      requestRender();
+    }
+  });
+
+  canvas.addEventListener('pointerdown', e => {
+    if (curl && curl.phase === 'anim') return;
+    const [bx, by] = toBookCoords(e);
+    const [x0, x1] = activeBookBounds(spread);
+    if (bx < x0 - 18 || bx > x1 + 18 || by < -18 || by > H + 18) return;
+
+    canvas.setPointerCapture(e.pointerId);
+    let dir = 0;
+    if (mode === 'double') {
+      if (spread === 0) dir = 1;
+      else if (spread === maxSpread()) dir = -1;
+      else dir = bx >= W ? 1 : -1;
+    } else {
+      if (bx > W * 0.72) dir = 1;
+      else if (bx < W * 0.28) dir = -1;
+    }
+    const cy = by < H * 0.45 ? 0 : H;
+    drag = {
+      id: e.pointerId,
+      sx: e.clientX, sy: e.clientY,
+      lastX: e.clientX, vx: 0,
+      bx, by, dir, cy,
+      dragging: false
+    };
+  });
+
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    canvas.classList.remove('grabbing');
+    try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+
+    if (!d.dragging || !curl || curl.phase !== 'drag') {
+      const cy = d.by < H * 0.45 ? 0 : H;
+      if (mode === 'double') {
+        if (spread === 0) next(cy);
+        else if (spread === maxSpread()) prev(cy);
+        else (d.bx >= W ? next(cy) : prev(cy));
+      } else {
+        (d.bx > W * 0.35) ? next(cy) : prev(cy);
+      }
+      return;
+    }
+
+    const totalSpan = 2 * W;
+    const progress = Math.abs(curl.px - curl.cx) / totalSpan;
+    const flickForward = curl.dir === 1 ? d.vx < -4 : d.vx > 4;
+    const commit = progress > 0.34 || flickForward;
+
+    const endX = commit
+      ? (mode === 'double'
+        ? (curl.dir === 1 ? 0 : 2 * W)
+        : (curl.dir === 1 ? -W : W))
+      : curl.cx;
+    const endY = curl.cy;
+    const remDist = Math.hypot(endX - curl.px, endY - curl.py);
+    const dur = clamp(Math.round((remDist / totalSpan) * 680 + 180), 220, 620);
+
+    curl.phase = 'anim';
+    curl.anim = {
+      startTime: performance.now(),
+      dur,
+      startX: curl.px,
+      startY: curl.py,
+      endX,
+      endY,
+      arcY: commit ? (curl.cy >= H * 0.5 ? -1 : 1) * H * 0.08 : 0,
+      startShift: bookShift,
+      endShift: commit ? targetShift(curl.toSpread) : targetShift(spread),
+      commit
+    };
+    if (commit) { flipSound(1); hideHint(); }
+    requestRender();
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+
+  /* ===== Sound (synthesised realistic paper rustle) ===== */
+  let actx;
+  function flipSound(n = 1) {
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      const d = 0.42, sr = actx.sampleRate;
+      const buf = actx.createBuffer(1, Math.floor(sr * d), sr), data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        const t = i / data.length;
+        data[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.pow(t, .68)), 2) * (1 - t * .55);
+      }
+      const s = actx.createBufferSource(); s.buffer = buf;
+      const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .65;
+      const now = actx.currentTime;
+      f.frequency.setValueAtTime(850, now); f.frequency.exponentialRampToValueAtTime(3400, now + d);
+      const g = actx.createGain(); g.gain.value = n > 1 ? .22 : .3;
+      s.connect(f).connect(g).connect(actx.destination);
+      s.start();
+    } catch (_) {}
+  }
+  function renderSound() {
+    $('btnSound').classList.toggle('on', soundOn);
+    document.querySelectorAll('#icoSound .wave').forEach(e => e.style.display = soundOn ? '' : 'none');
+    document.querySelector('#icoSound .mute').style.display = soundOn ? 'none' : '';
+  }
+
+  /* ===== Thumbnails ===== */
+  function buildThumbs() {
+    const grid = $('thumbGrid');
+    for (let p = 1; p <= TOTAL; p++) {
+      const b = document.createElement('button');
+      b.className = 'thumb'; b.dataset.page = p;
+      b.innerHTML = `<img loading="lazy" src="${thumb(p)}" alt="หน้า ${p}"><span>${p === 1 ? 'ปก' : 'หน้า ' + p}</span>`;
+      b.addEventListener('click', () => { closeOv(thumbsOv); setTimeout(() => goPage(p), 180); });
+      grid.append(b);
+    }
+  }
+  function openOv(ov) { ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); }
+  function closeOv(ov) { ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); }
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeOv(b.closest('.overlay'))));
+
+  /* ===== Zoom ===== */
+  const ZOOMS = [1, 1.5, 2, 3];
+  let zi = 0;
+  function openZoom() {
+    zoomInner.innerHTML = '';
+    visiblePages().forEach(p => {
+      const img = new Image();
+      img.src = src(p); img.alt = 'หน้า ' + p; img.draggable = false;
+      const hi = new Image();
+      hi.onload = () => { img.src = hi.src; };
+      hi.src = hires(p);
+      zoomInner.append(img);
+    });
+    zi = 0; applyZoom(); openOv(zoomOv);
+  }
+  function applyZoom() {
+    const sc = zoomScroll;
+    const cx = (sc.scrollLeft + sc.clientWidth / 2) / (sc.scrollWidth || 1);
+    const cy = (sc.scrollTop + sc.clientHeight / 2) / (sc.scrollHeight || 1);
+    const n = zoomInner.children.length || 1;
+    const base = Math.min((innerWidth - 40) / n, (innerHeight - 100) * RATIO);
+    [...zoomInner.children].forEach(img => img.style.width = Math.round(base * ZOOMS[zi]) + 'px');
+    $('zoomLevel').textContent = Math.round(ZOOMS[zi] * 100) + '%';
+    $('zoomOut').disabled = zi === 0; $('zoomIn').disabled = zi === ZOOMS.length - 1;
+    sc.scrollLeft = cx * sc.scrollWidth - sc.clientWidth / 2;
+    sc.scrollTop = cy * sc.scrollHeight - sc.clientHeight / 2;
+  }
+  $('zoomIn').onclick = () => { zi = Math.min(ZOOMS.length - 1, zi + 1); applyZoom(); };
+  $('zoomOut').onclick = () => { zi = Math.max(0, zi - 1); applyZoom(); };
+  zoomScroll.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    zi = clamp(zi + (e.deltaY < 0 ? 1 : -1), 0, ZOOMS.length - 1); applyZoom();
+  }, { passive: false });
+  (() => {
+    let sx, sy, sl, st, down = false;
+    zoomScroll.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; sx = e.clientX; sy = e.clientY; sl = zoomScroll.scrollLeft; st = zoomScroll.scrollTop;
+      zoomScroll.classList.add('dragging');
+    });
+    addEventListener('pointermove', e => { if (!down) return; zoomScroll.scrollLeft = sl - (e.clientX - sx); zoomScroll.scrollTop = st - (e.clientY - sy); });
+    addEventListener('pointerup', () => { down = false; zoomScroll.classList.remove('dragging'); });
+  })();
+
+  /* ===== Hint & Controls ===== */
+  let hintTimer = setTimeout(hideHint, 5000);
+  function hideHint() { clearTimeout(hintTimer); $('hint').classList.add('hide'); }
+
+  $('btnNext').onclick = $('navNext').onclick = () => next(H);
+  $('btnPrev').onclick = $('navPrev').onclick = () => prev(H);
+  $('btnFirst').onclick = () => goSpread(0);
+  $('btnLast').onclick = () => goSpread(maxSpread());
+  $('btnThumbs').onclick = () => openOv(thumbsOv);
+  $('btnZoom').onclick = openZoom;
+  $('btnSound').onclick = () => { soundOn = !soundOn; localStorage.setItem('fb-sound', soundOn ? '1' : '0'); renderSound(); if (soundOn) flipSound(); };
+
+  const fsBtn = $('btnFull');
+  if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled) fsBtn.style.display = 'none';
+  fsBtn.onclick = () => {
+    const d = document, el = d.documentElement;
+    if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+  };
+
+  pageInput.addEventListener('focus', () => pageInput.select());
+  pageInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const p = parseInt(pageInput.value, 10); if (p) goPage(p); pageInput.blur(); }
+    e.stopPropagation();
+  });
+  pageInput.addEventListener('blur', updateUI);
+  slider.addEventListener('input', () => { pageInput.value = slider.value; });
+  slider.addEventListener('change', () => goPage(+slider.value));
+
+  addEventListener('keydown', e => {
+    if (zoomOv.classList.contains('open')) {
+      if (e.key === 'Escape') closeOv(zoomOv);
+      if (e.key === '+' || e.key === '=') $('zoomIn').click();
+      if (e.key === '-') $('zoomOut').click();
+      return;
+    }
+    if (thumbsOv.classList.contains('open')) { if (e.key === 'Escape') closeOv(thumbsOv); return; }
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': e.preventDefault(); next(H); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); prev(H); break;
+      case 'Home': goSpread(0); break;
+      case 'End': goSpread(maxSpread()); break;
+    }
+  });
+
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (zoomOv.classList.contains('open')) applyZoom(); }, 120); });
+
+  /* ===== Init ===== */
+  const m = location.hash.match(/(\d+)/);
+  if (m) initialPage = clamp(parseInt(m[1], 10), 1, TOTAL);
+  buildThumbs();
+  renderSound();
+  layout();
+
+  const initPages = visiblePages();
+  const initImgs = initPages.map(p => getImg(p)).filter(Boolean);
+  let pending = initImgs.length;
+  const finish = () => {
+    $('loader').classList.add('done');
+    requestRender();
+    setTimeout(loadAllInBackground, 400);
+  };
+  const failSafe = setTimeout(finish, 5000);
+  if (!pending) { clearTimeout(failSafe); finish(); }
+  initImgs.forEach(img => {
+    const done = () => { if (--pending <= 0) { clearTimeout(failSafe); finish(); } };
+    if (img.complete) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
+  });
+})();
+</script>
+</body>
+</html>
