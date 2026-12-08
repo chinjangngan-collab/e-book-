@@ -89,7 +89,8 @@
   }
   .tb-btn{
     width:40px;height:40px;border:0;border-radius:12px;background:transparent;cursor:pointer;
-    display:grid;place-items:center;transition:background .2s,opacity .2s;flex:0 0 auto
+    display:grid;place-items:center;transition:background .2s,opacity .2s;flex:0 0 auto;
+    text-decoration:none;color:inherit
   }
   .tb-btn:hover{background:rgba(18,53,91,.08)}
   .tb-btn:disabled{opacity:.3;cursor:default;background:transparent}
@@ -151,7 +152,7 @@
     .tb-btn{width:34px;height:34px;border-radius:10px}
     .tb-sep{margin:0 2px}
     .pageinfo{font-size:13px;padding:0 2px}
-    #pageInput{width:44px;height:30px;font-size:13px}
+    #pageInput{width:40px;height:30px;font-size:13px}
     .thumb-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:12px;padding:6px 14px 24px}
   }
 </style>
@@ -204,6 +205,9 @@
     <button class="tb-btn" id="btnZoom" title="ซูมดูรายละเอียด" aria-label="ซูม">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
     </button>
+    <a class="tb-btn" id="btnPdf" href="ebook.pdf" download="เส้นทางการท่องเที่ยว-ชุมชนหินลูกเดียว-ปูดำ.pdf" title="ดาวน์โหลดไฟล์ PDF" aria-label="ดาวน์โหลดไฟล์ PDF">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </a>
     <button class="tb-btn on" id="btnSound" title="เสียงพลิกหน้า" aria-label="เปิด/ปิดเสียง">
       <svg id="icoSound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="wave" d="M19 5a10 10 0 0 1 0 14"/><path class="mute" d="m22 9-6 6M16 9l6 6" style="display:none"/></svg>
     </button>
@@ -248,9 +252,9 @@
   /* ===== Config ===== */
   const TOTAL = 24;
   const RATIO = 1700 / 2200;
-  const src   = p => `pages/${p}.jpg`;
+  const imgCandidates = p => [`pages/${p}.jpg`, `${p}.jpg`, `pages/${p}.png`, `${p}.png`];
+  const src   = p => (imgCache[p] && imgCache[p].currentSrc) || `pages/${p}.jpg`;
   const thumb = p => `thumbs/${p}.jpg`;
-  const hires = p => `${p}.png`;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ===== Elements ===== */
@@ -294,9 +298,21 @@
     if (p == null || p < 1 || p > TOTAL) return null;
     if (!imgCache[p]) {
       const img = new Image();
+      const list = imgCandidates(p);
+      let idx = 0;
       img.decoding = 'async';
-      img.onload = () => { dirty = true; requestRender(); };
-      img.src = src(p);
+      img.onload = () => { img._failed = false; dirty = true; requestRender(); };
+      img.onerror = () => {
+        idx++;
+        if (idx < list.length) {
+          img.src = list[idx];
+        } else {
+          img._failed = true;
+          dirty = true;
+          requestRender();
+        }
+      };
+      img.src = list[0];
       imgCache[p] = img;
     }
     return imgCache[p];
@@ -385,6 +401,13 @@
     ctx.fillRect(x, y, w, h);
     if (img && img.complete && img.naturalWidth > 0) {
       ctx.drawImage(img, x, y, w, h);
+    } else if (img && img._failed) {
+      ctx.save();
+      ctx.fillStyle = '#6c85a3';
+      ctx.font = `${Math.max(12, Math.round(w * 0.036))}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText('ไม่พบไฟล์ภาพหน้านี้ (กรุณาอัปโหลดโฟลเดอร์ pages/)', x + w / 2, y + h / 2);
+      ctx.restore();
     }
     if (mode === 'double') {
       const g = side === 'right'
@@ -1076,7 +1099,16 @@
     for (let p = 1; p <= TOTAL; p++) {
       const b = document.createElement('button');
       b.className = 'thumb'; b.dataset.page = p;
-      b.innerHTML = `<img loading="lazy" src="${thumb(p)}" alt="หน้า ${p}"><span>${p === 1 ? 'ปก' : 'หน้า ' + p}</span>`;
+      const im = document.createElement('img');
+      im.loading = 'lazy';
+      im.alt = 'หน้า ' + p;
+      const fallbacks = [thumb(p), ...imgCandidates(p)];
+      let fi = 0;
+      im.onerror = () => { if (++fi < fallbacks.length) im.src = fallbacks[fi]; };
+      im.src = fallbacks[0];
+      const sp = document.createElement('span');
+      sp.textContent = p === 1 ? 'ปก' : 'หน้า ' + p;
+      b.append(im, sp);
       b.addEventListener('click', () => { closeOv(thumbsOv); setTimeout(() => goPage(p), 180); });
       grid.append(b);
     }
@@ -1093,9 +1125,6 @@
     visiblePages().forEach(p => {
       const img = new Image();
       img.src = src(p); img.alt = 'หน้า ' + p; img.draggable = false;
-      const hi = new Image();
-      hi.onload = () => { img.src = hi.src; };
-      hi.src = hires(p);
       zoomInner.append(img);
     });
     zi = 0; applyZoom(); openOv(zoomOv);
@@ -1197,7 +1226,13 @@
   if (!pending) { clearTimeout(failSafe); finish(); }
   initImgs.forEach(img => {
     const done = () => { if (--pending <= 0) { clearTimeout(failSafe); finish(); } };
-    if (img.complete) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
+    if (img.complete && img.naturalWidth > 0) done();
+    else if (img._failed) done();
+    else {
+      img.addEventListener('load', done, { once: true });
+      const checkErr = () => { if (img._failed) done(); };
+      img.addEventListener('error', () => setTimeout(checkErr, 20));
+    }
   });
 })();
 </script>
